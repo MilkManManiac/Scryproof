@@ -6,7 +6,7 @@ Living state. Update this at the end of every working session.
 
 ## Pick up here: Matt can release from Linux (2026-12-01)
 
-Branch `matt-release-access`: `release.sh` runs `ship.sh` straight from the checkout on Linux/macOS (Windows path unchanged, WSL as before), Matt's setup doc is `docs/box/second-releaser.md`, VISION rules 11 and 12 got a dated line; waits on Wes for the three one-time things in that doc's "Wes's side" (Matt's key on the `git` account, signing key via Bitwarden, GitHub push rights), then the merge; nothing deployed.
+Merged to main 2026-12-01 (branch `matt-release-access`). Found the same day: root's second authorized key is labelled mattmascolo@gmail.com, so Matt already has root; the `git` deploy account holds only Wes's key. `release.sh` runs `ship.sh` straight from the checkout on Linux/macOS (Windows path unchanged, WSL as before), Matt's setup doc is `docs/box/second-releaser.md`, VISION rules 11 and 12 got a dated line; waits on Wes for the three one-time things in that doc's "Wes's side" (Matt's key on the `git` account, signing key via Bitwarden, GitHub push rights), then the merge; nothing deployed.
 
 **LIVE 2026-11-08 ~03:29 ET, client 1794126426579 (Wes: "go ahead and deploy"):** attachments now serve HTTP byte ranges (206 / Accept-Ranges / 416), so channel videos play past the first ~2 s (they stalled because the player's `bytes=N-` request got the whole file from byte 0). `server/src/lib/byte-range.ts` + test; DM files are encrypted blobs decoded client-side, so untouched. Wes's two uncommitted edits (docs/box/if-the-pc-dies.md, scripts/loaf-collage.py) were stashed for the release and restored.
 
