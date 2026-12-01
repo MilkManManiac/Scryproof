@@ -9,9 +9,12 @@
 # uncommitted piece of the release path). Holds no secret: the key it names
 # is ~/.ssh/scryproof in WSL, the same deploy key as on the Windows side.
 # Log goes to ~/deploy.log in WSL.
+#
+# On Linux or macOS release.sh sets SHIP_FROM to its own checkout and runs this
+# there directly; there is no second clone (docs/box/second-releaser.md).
 set -uo pipefail
 . ~/.cargo/env
-cd ~/scryproof
+cd "${SHIP_FROM:-$HOME/scryproof}"
 git pull -q origin main || exit 1
 GIT_SSH_COMMAND="ssh -i ~/.ssh/scryproof -o IdentitiesOnly=yes" git push -q production main || exit 1
 bonesdeploy deploy > ~/deploy.log 2>&1
